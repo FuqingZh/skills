@@ -69,3 +69,21 @@ classify before delivery.
   than copying them into cross-project calibration guidance.
 - Do not claim a workflow or harness improvement from static validation alone;
   require representative evidence for the stated improvement.
+- When evaluating a skill's behavior, include a one-sentence request in ordinary
+  user language that names the intended task without prescribing the skill's
+  method. Run it without the candidate skill alongside the unassisted task and
+  any relevant existing skill. Keep inputs, model, tools, and output budget
+  comparable. Report what the candidate changes beyond that simple request,
+  including any useful behavior it displaces.
+- Before comparing prompts, identify the decision or discovery a skill should
+  improve and what would count against the proposed change. Give each group
+  room to do that work. A prepared evidence packet can test interpretation
+  but cannot show whether a skill helps find the missing evidence.
+- For analytical writing, assess substance, reasoning, and prose separately.
+  Label findings noticed after reading the answers and test them on fresh
+  cases before claiming a repeatable gain.
+- For skills created after repeated user corrections, replay the original
+  request before the correction where available. Track how often the problem
+  returns and whether the skill suppresses useful behavior. Separate preference
+  examples and reconstructed cases from original exchanges. Recheck the need
+  for the instruction when the baseline model changes.

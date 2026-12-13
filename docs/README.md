@@ -19,9 +19,11 @@ that code cannot convey on its own.
 
 - [Skills CLI distribution and global instructions](adr/2026-11-08-skills-cli-distribution.md)
 - [Proportional validation and PDM check routing](adr/2026-10-11-validation-and-check-routing.md)
-- [Concise explanation-first framing for plainspoken and dissect](adr/2026-11-17-expression-and-analysis-framing.md)
+- [Plainspoken and dissect framing, regression evidence and future cases](adr/2026-11-17-expression-and-analysis-framing.md)
 - [Code-first minimal documentation model](adr/2026-11-24-code-first-documentation-model.md)
 - [Retire closeout and retrospect skills](adr/2026-11-24-retire-closeout-and-retrospect.md)
+- [Decline the proposed media course skills](adr/2026-12-12-media-course-skills.md)
+- [Keep article editing local and test skills against a plain request](adr/2026-12-13-article-editing-and-task-baselines.md)
 
 ## First-Party Skill Entrypoints
 

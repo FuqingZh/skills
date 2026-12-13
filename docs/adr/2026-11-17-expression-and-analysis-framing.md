@@ -51,7 +51,92 @@ preference judges (archived in Git history at `v2.1.0` and commit `179747a`).
 - Future wording changes must be evaluated one skill at a time on fresh
   representative tasks rather than relying on static checks or automated judges.
 
+## December 14, 2026 review
+
+Keep both skills and their routing unchanged. Retain `plainspoken` for the
+maintainer's preference for concise answers. Keep `dissect` focused on
+connecting evidence to explanations and reconstructing an author's argument.
+The trials give little reason to require both together or add a general
+instruction to propose competing explanations.
+
+### What the analysis trials established
+
+Across six trials, reviewers sometimes preferred a candidate that explained
+what would change its conclusion. On two acquisition cases, that candidate
+and the current skill both scored 40/40 on coverage. Supplied facts let us
+test interpretation but left evidence discovery untested. Removing the
+forecast or actor guidance produced mixed results across substance, prose
+and reasoning.
+
+Two subsequent trials gave each group the same search budget. In hearing
+records, both reviewers credited only one of 16 final answers with a new
+mechanism. It came from the ordinary request. In a separate trial, each
+answerer recorded a hypothesis after three searches, then had three more.
+The candidate proposed a mechanism in 4/4 notes versus 2/4 in each other
+group. Once both reviewers also required reliable use of evidence and
+follow-up, the candidate and the ordinary request each passed 2/4. The
+unassisted group alone found an earlier set of matching swap limits. A useful
+future test is whether a hypothesis changes which record the model retrieves
+and whether that record changes the answer.
+
+### Replaying earlier corrections
+
+Each Astra version answered eight target questions and four controls in both
+orders per condition at high reasoning effort. The twelve questions comprised
+eight authored cases with real feedback, three historical reading questions
+and one reconstructed continuation. Two model reviewers per answer saw
+shuffled, anonymous responses in opposite orders. Counts require agreement
+that the unwanted behavior recurred. The second review mixed the original
+6.3 answers with fresh 6.2 answers.
+
+| Condition | 6.3 first review | 6.2 mixed review | 6.3 mixed review |
+| --- | ---: | ---: | ---: |
+| No added instruction | 3/16 | 1/16 | 3/16 |
+| Ordinary request for reasons | 2/16 | 2/16 | 2/16 |
+| `plainspoken` | 2/16 | 1/16 | 2/16 |
+| `dissect` | 1/16 | 0/16 | 0/16 |
+| Both | 3/16 | 0/16 | 3/16 |
+
+- No unassisted 6.2 failure occurred in both orders. Neither version reproduced
+  several old habits, including preemptive self-defense and unrelated closing
+  advice about self-discipline. This leaves little evidence that upgrading to
+  6.3 removed the need for either skill. The original client context was
+  unavailable. Two orders of one question give limited evidence of recurrence.
+- Compared with unassisted answers, `plainspoken` shortened 19/24 answers on
+  6.2 and 18/24 on 6.3. Mean non-whitespace length fell 10.7% and 9.4%.
+  All 80 control answers preserved the tested explanations and corrections.
+- On a reading question, the ordinary request prompted unsolicited evaluation
+  in one order on each model. Either skill alone avoided it. One ambiguous
+  social reply accounted for 9 of 14 confirmed failures in the mixed review.
+  Both first reviewers faulted a 6.3 `dissect` answer for listing motives
+  without evidence. Both later reviewers credited its distinction between
+  literal meaning and emotion. That reversal changed the 6.3 `dissect` count
+  from one to zero. Excluding this question leaves both unassisted models at
+  1/14 in the mixed review.
+
+### Collecting the next cases
+
+When a user corrects a real answer, keep a private record of the request and
+necessary preceding turns, model, client, active instructions and available
+tools. Separately save the disputed passage, the user's correction, what it
+cost them and what a better answer must preserve. Keep private transcripts
+out of Git. Distinguish observed corrections from reviewer hypotheses.
+
+Replay up to the request, withholding the answer and correction. Pair it
+with a case where the disputed move is useful, such as explicitly asking
+whether a statistical inference is valid. Apply the
+[comparison rules](../../AGENTS.md#review-guidelines) on fresh cases.
+Count both fixes and new failures. Keep the strongest counterexample.
+
+One lead emerged after scoring. All 20 responses to the ambiguous reply
+suggested the same rescheduling time although the user asked about meaning.
+Check whether unsolicited advice displaces explanation in unrelated cases.
+Score the use of evidence separately from offering advice.
+
 ## Reopen When
 
 - Repeated real-session use shows `plainspoken` or `dissect` suppressing
   explicitly requested criticism, teaching corrections, or code reviews.
+- Independent corrections reveal a recurring failure and a targeted change
+  prevents it more consistently than an ordinary request without losing the
+  useful behavior in paired controls.
