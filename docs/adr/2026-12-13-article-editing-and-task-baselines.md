@@ -48,6 +48,23 @@ edits could also be reasonable.
    specifying where it should go. Adding a counterfactual check to the short
    prompt produced no repeatable gain on either implementation question.
 
+### What did the skill improve?
+
+When a skill helps a model meet one requirement, does it improve the model's
+ability to do the task, or does it shift the model's attention from one
+judgment to another?
+
+With room for only three comments, a suggestion to move the Docker example
+could displace a warning about what the command actually copies.
+The reviews show what the model reported, not how it allocated attention.
+
+On fresh drafts, compare the skill with a one-sentence request for the same
+kind of review. Count structural improvements and missed technical errors
+separately. Then give both groups more room. If the warnings return, the
+comment limit may explain the trade-off. A skill that consistently spots more
+structural problems than the simple request without missing more technical
+errors shows a gain on the task.
+
 ## Editing conventions worth keeping locally
 
 Name the actor when responsibility changes. Distinguish a team choosing a
