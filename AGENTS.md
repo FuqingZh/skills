@@ -69,3 +69,9 @@ classify before delivery.
   than copying them into cross-project calibration guidance.
 - Do not claim a workflow or harness improvement from static validation alone;
   require representative evidence for the stated improvement.
+- When evaluating a skill's behavior, include a one-sentence request in ordinary
+  user language that names the intended task without prescribing the skill's
+  method. Run it without the candidate skill alongside the unassisted task and
+  any relevant existing skill. Keep inputs, model, tools, and output budget
+  comparable. Report what the candidate changes beyond that simple request,
+  including any useful behavior it displaces.
