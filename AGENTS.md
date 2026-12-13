@@ -75,3 +75,10 @@ classify before delivery.
   any relevant existing skill. Keep inputs, model, tools, and output budget
   comparable. Report what the candidate changes beyond that simple request,
   including any useful behavior it displaces.
+- Before comparing prompts, identify the decision or discovery a skill should
+  improve and what would count against the proposed change. Give each group
+  room to do that work. A prepared evidence packet can test interpretation
+  but cannot show whether a skill helps find the missing evidence.
+- For analytical writing, assess substance, reasoning, and prose separately.
+  Label findings noticed after reading the answers and test them on fresh
+  cases before claiming a repeatable gain.
