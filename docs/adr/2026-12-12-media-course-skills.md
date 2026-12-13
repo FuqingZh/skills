@@ -8,8 +8,7 @@ Status: Accepted
 End the effort to turn the media course by Ma Dugong (马督工) into first-party
 skills. Keep the course in Memex for occasional reference. Do not ship
 `story-selection`, a separate story rejection skill, or `editorial-revision`.
-Leave [plainspoken](../../skills/plainspoken/SKILL.md) and
-[dissect](../../skills/dissect/SKILL.md) unchanged.
+Keep the course instructions out of the remaining skills.
 
 ## Context
 

@@ -19,8 +19,8 @@ discovery, and orchestrator integration inside `install.sh` (see `v1.0.0` and
   in each selected client's `AGENTS.md`, with mandatory verified backups on
   changed files and explicit `--force` for unmarked Codex regular files.
 - Keep [`templates/AGENTS.md.template`](../../templates/AGENTS.md.template) as
-  a minimal three-skill router (`plainspoken`, `dissect`, `calibration`),
-  identical across all supported clients.
+  a minimal router for `plainspoken` and `calibration`, identical across all
+  supported clients. See the [v4 decision](2026-12-14-retire-dissect.md).
 - Do not discover or render private host configuration or external orchestrator
   integrations from the public package.
 

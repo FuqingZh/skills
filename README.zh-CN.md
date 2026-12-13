@@ -2,7 +2,7 @@
 
 [English](README.md) | 简体中文
 
-提供工程判断、代码文档、平实表达和深入分析技能。共享指令安装器支持 Codex、
+提供工程判断、代码文档和平实表达技能。共享指令安装器支持 Codex、
 Grok Build、Pi 和 Antigravity CLI。
 
 ## 包含的技能
@@ -12,7 +12,6 @@ Grok Build、Pi 和 Antigravity CLI。
 | [calibration](skills/calibration/SKILL.md) | 工程判断与参考资料路由 | 相关时使用 |
 | [writing-code-docs](skills/writing-code-docs/SKILL.md) | 公共 API 与维护者文档 | 相关时使用 |
 | [plainspoken](skills/plainspoken/SKILL.md) | 平实直述，保留有用的解释与细节 | 实质性自然语言回答 |
-| [dissect](skills/dissect/SKILL.md) | 基于证据解释机制、推演行动与后果 | 深入分析 |
 
 ## 快速开始
 
@@ -25,7 +24,8 @@ Grok Build、Pi 和 Antigravity CLI。
 skills add FuqingZh/skills -g -a codex pi grok -y
 ```
 
-已有安装请先阅读[变更记录](CHANGELOG.md)（从 v1 升级另见[v2 迁移指南](docs/migrations/v2.md)），并在覆盖前检查本地技能修改。
+从 v3 升级时，请按[变更记录](CHANGELOG.md)移除旧版 `dissect` 并刷新全局指令。
+从 v1 升级另见 [v2 迁移指南](docs/migrations/v2.md)。覆盖前请先检查本地技能修改。
 
 ### 全局指令
 

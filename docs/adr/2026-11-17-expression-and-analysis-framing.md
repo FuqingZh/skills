@@ -1,14 +1,15 @@
-# Concise explanation-first framing for plainspoken and dissect
+# Concise explanation-first framing for plainspoken
 
 Date: 2026-11-17
 Status: Accepted
 
 ## Context
 
-`plainspoken` and `dissect` govern natural-language explanation and in-depth
-analysis. Earlier wording encouraged models to add their own objections and
-counterexamples, which produced unsolicited proof demands, acceptance warnings,
-and corrective detours during pure explanation tasks. Multiple pilots tested
+The original decision covered `plainspoken` and the subsequently
+[retired `dissect`](2026-12-14-retire-dissect.md). Earlier wording encouraged
+models to add their own objections and counterexamples, which produced
+unsolicited proof demands, acceptance warnings, and corrective detours
+during pure explanation tasks. Multiple pilots tested
 shorter wording, request-scoped evaluation branches, and automated LLM
 preference judges (archived in Git history at `v2.1.0` and commit `179747a`).
 
@@ -16,13 +17,8 @@ preference judges (archived in Git history at `v2.1.0` and commit `179747a`).
 
 - Keep the concise prohibition against assistant-added objections, corrections,
   acceptance warnings, and proof demands in
-  [`skills/plainspoken/SKILL.md`](../../skills/plainspoken/SKILL.md) and
-  [`skills/dissect/SKILL.md`](../../skills/dissect/SKILL.md), while retaining
-  source attribution, source-internal disagreements, and accurate failure and
-  permission reporting.
-- Scope `dissect`'s author-reconstruction prohibition to the author-reading
-  paragraph without adding explicit "when asked to evaluate or correct" escape
-  clauses (refined in commit `2a552d4`).
+  [`skills/plainspoken/SKILL.md`](../../skills/plainspoken/SKILL.md).
+  Preserve the examples and conditions needed to explain the answer.
 - Treat this wording as an explicit user preference decision, not a claimed
   cross-model quality gain.
 
@@ -53,39 +49,19 @@ preference judges (archived in Git history at `v2.1.0` and commit `179747a`).
 
 ## December 14, 2026 review
 
-Keep both skills and their routing unchanged. Retain `plainspoken` for the
-maintainer's preference for concise answers. Keep `dissect` focused on
-connecting evidence to explanations and reconstructing an author's argument.
-The trials give little reason to require both together or add a general
-instruction to propose competing explanations.
-
-### What the analysis trials established
-
-Across six trials, reviewers sometimes preferred a candidate that explained
-what would change its conclusion. On two acquisition cases, that candidate
-and the current skill both scored 40/40 on coverage. Supplied facts let us
-test interpretation but left evidence discovery untested. Removing the
-forecast or actor guidance produced mixed results across substance, prose
-and reasoning.
-
-Two subsequent trials gave each group the same search budget. In hearing
-records, both reviewers credited only one of 16 final answers with a new
-mechanism. It came from the ordinary request. In a separate trial, each
-answerer recorded a hypothesis after three searches, then had three more.
-The candidate proposed a mechanism in 4/4 notes versus 2/4 in each other
-group. Once both reviewers also required reliable use of evidence and
-follow-up, the candidate and the ordinary request each passed 2/4. The
-unassisted group alone found an earlier set of matching swap limits. A useful
-future test is whether a hypothesis changes which record the model retrieves
-and whether that record changes the answer.
+Retain `plainspoken` for the maintainer's preference for concise answers.
+The [retirement decision](2026-12-14-retire-dissect.md) covers the analysis
+trials and the later routing comparison. The original joint review remains
+available at commit `409ecb3`.
 
 ### Replaying earlier corrections
 
 Each Astra version answered eight target questions and four controls in both
 orders per condition at high reasoning effort. The twelve questions comprised
 eight authored cases with real feedback, three historical reading questions
-and one reconstructed continuation. Two model reviewers per answer saw
-shuffled, anonymous responses in opposite orders. Counts require agreement
+and one reconstructed continuation. Both skills were available at the time.
+Two model reviewers per answer saw shuffled, anonymous responses in opposite
+orders. Counts require agreement
 that the unwanted behavior recurred. The second review mixed the original
 6.3 answers with fresh 6.2 answers.
 
@@ -135,7 +111,7 @@ Score the use of evidence separately from offering advice.
 
 ## Reopen When
 
-- Repeated real-session use shows `plainspoken` or `dissect` suppressing
+- Repeated real-session use shows `plainspoken` suppressing
   explicitly requested criticism, teaching corrections, or code reviews.
 - Independent corrections reveal a recurring failure and a targeted change
   prevents it more consistently than an ordinary request without losing the

@@ -19,11 +19,12 @@ that code cannot convey on its own.
 
 - [Skills CLI distribution and global instructions](adr/2026-11-08-skills-cli-distribution.md)
 - [Proportional validation and PDM check routing](adr/2026-10-11-validation-and-check-routing.md)
-- [Plainspoken and dissect framing, regression evidence and future cases](adr/2026-11-17-expression-and-analysis-framing.md)
+- [Plainspoken framing and regression cases](adr/2026-11-17-expression-and-analysis-framing.md)
 - [Code-first minimal documentation model](adr/2026-11-24-code-first-documentation-model.md)
 - [Retire closeout and retrospect skills](adr/2026-11-24-retire-closeout-and-retrospect.md)
 - [Decline the proposed media course skills](adr/2026-12-12-media-course-skills.md)
 - [Keep article editing local and test skills against a plain request](adr/2026-12-13-article-editing-and-task-baselines.md)
+- [Retire dissect after routing and answer comparisons](adr/2026-12-14-retire-dissect.md)
 
 ## First-Party Skill Entrypoints
 
@@ -32,7 +33,6 @@ that code cannot convey on its own.
 | Engineering judgment and reference routing | [calibration](../skills/calibration/SKILL.md) |
 | Public API and maintainer docstrings | [writing-code-docs](../skills/writing-code-docs/SKILL.md) |
 | Plain, direct natural-language expression | [plainspoken](../skills/plainspoken/SKILL.md) |
-| Evidence-led analysis and forecasting | [dissect](../skills/dissect/SKILL.md) |
 
 Superseded decisions, completed plans, historical evaluations, and retired
 third-party archives live in Git history (see tags `v1.0.0`, `v2.0.0`,

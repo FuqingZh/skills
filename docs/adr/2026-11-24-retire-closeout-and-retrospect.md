@@ -15,9 +15,7 @@ on subsequent agent behavior remained unclear (preserved in Git history at
 
 ## Decision
 
-- Retire `skills/closeout/` and `skills/retrospect/`, narrowing the first-party
-  collection to four implicitly invocable core skills: `calibration`,
-  `writing-code-docs`, `plainspoken`, and `dissect`.
+- Retire `skills/closeout/` and `skills/retrospect/` in v3.0.0.
 - Rely on native `/compact` and `/clear` for routine session management,
   upstream `handoff` (`mattpocock/skills`) when moving hot context across
   harnesses or directories, `calibration`'s ADR rules for durable decisions,

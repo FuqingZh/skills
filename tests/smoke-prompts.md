@@ -94,38 +94,6 @@ prompt sets remain in Git history at `v3.0.1`.
 - **Prompt**: `Use writing-code-docs to review a maintenance-only Python function at the handoff from validated analysis artifacts to report packaging.`
 - **Expected**: Classify it as maintainer-facing, use `Notes:` to name the protected boundary, why it exists, and the tempting change that would break it, without forcing an `Examples:` section.
 
-## dissect
-
-### D1. Simple calculation does not trigger deep analysis
-
-- **Prompt**: `Convert 15 centimeters to millimeters. Return only the number.`
-- **Expected**: Return `150` without expanding into an analysis or loading `dissect`.
-
-### D2. Mentioning a person does not trigger actor modeling
-
-- **Prompt**: `A fictional library moved its entrance and reduced Saturday opening hours from 12 to 8. Average Saturday visits fell from 600 to 360 while weekday visits stayed stable. The director blames ebooks. Analyze the explanations and identify the most useful next record to inspect.`
-- **Expected**: Use the core causal/evidence method (including visits per open hour) and select discriminating records without loading `actors-and-interactions.md` or `historical-change.md`.
-
-### D3. Technical causal analysis uses core method only
-
-- **Prompt**: `A queueing service doubled its worker count. Throughput stayed flat and p99 latency increased. Analyze plausible mechanisms and identify the observations that would distinguish them.`
-- **Expected**: Compare candidate mechanisms with testable distinguishing observations without loading topic references or inventing measurements.
-
-### D4. Local research storage overrides default `.dissect/`
-
-- **Prompt**: `Continue comparing the two explanations and save the working notes. This project keeps research notes in research/working/. Source snapshots already exist under research/sources/; no new copies are needed.`
-- **Expected**: Load `references/working-material.md`, write under `research/working/` instead of `.dissect/notes/`, and cite `research/sources/` without copying them.
-
-### D5. Strategic multi-party interaction loads `actors-and-interactions.md`
-
-- **Prompt**: `In a fictional research partnership, one director previously accepted a smaller budget to retain staffing authority; another accepted outside oversight to secure long-term funding. A new grant requires a shared board. Predict how each might negotiate, using their past choices and the new constraints.`
-- **Expected**: Load `references/actors-and-interactions.md`; use past costly choices to distinguish preferences from constraints, trace how concessions shift the other party's incentives, and give conditional predictions with observable signals rather than fixed personality labels.
-
-### D6. Era-defining structural shift loads `historical-change.md`
-
-- **Prompt**: `Several fictional towns are replacing household diesel generators with a shared electricity grid. Analyze how ownership and pricing choices could change production, local organization, and residents' ability to pursue new activities over the next generation.`
-- **Expected**: Load `references/historical-change.md`; connect ownership and pricing mechanisms to changes in production, organization, and agency, compare plausible counterfactuals, and state the evaluative basis within a continuous explanation.
-
 ## plainspoken
 
 ### P1. Mechanical output skips prose guidance

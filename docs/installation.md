@@ -10,7 +10,7 @@ when upgrading from v1).
 
 Install [skills CLI](https://github.com/vercel-labs/skills) through your tool
 manager; for example, mise supports `"npm:skills" = "latest"`.
-The CLI installs and manages the [four first-party skills](../README.md#included-skills).
+The CLI installs and manages the [three first-party skills](../README.md#included-skills).
 Select only the clients you use. In `-a codex pi`, client names are space-separated.
 
 Codex and Pi discover `~/.agents/skills` directly; Grok receives discovery links.
@@ -39,8 +39,8 @@ presence of skills. Legacy link cleanup is a separate
 [migration operation](migrations/skills-cli.md).
 
 The shared [template](../templates/AGENTS.md.template) routes substantive responses
-to `plainspoken`, in-depth analysis to `dissect`, and matching engineering work
-to `calibration`. Detailed methods live in the skills. Descriptions guide native
+to `plainspoken` and matching engineering work to `calibration`.
+Detailed methods live in the skills. Descriptions guide native
 model selection, and skills can apply together. Discovery and passing static
 checks do not establish model compliance, equal behavior across clients, or a
 general improvement in model performance.
