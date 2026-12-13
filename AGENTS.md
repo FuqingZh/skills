@@ -82,3 +82,8 @@ classify before delivery.
 - For analytical writing, assess substance, reasoning, and prose separately.
   Label findings noticed after reading the answers and test them on fresh
   cases before claiming a repeatable gain.
+- For skills created after repeated user corrections, replay the original
+  request before the correction where available. Track how often the problem
+  returns and whether the skill suppresses useful behavior. Separate preference
+  examples and reconstructed cases from original exchanges. Recheck the need
+  for the instruction when the baseline model changes.
