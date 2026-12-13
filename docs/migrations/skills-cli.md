@@ -1,9 +1,8 @@
 # Migration to skills CLI
 
-This guide covers the pre-v1 skills CLI transition and legacy cleanup. For the
-current release's instruction and reference changes, start with
-[upgrading to v2.0.0](v2.md). The four-skill source migration below does not install
-the two new v2 skills.
+This guide covers the pre-v1 skills CLI transition and legacy cleanup.
+For the current catalog and upgrade steps, see the
+[quick start](../../README.md#quick-start) and [changelog](../../CHANGELOG.md).
 
 Run migration commands from the original calibration checkout. Preview each
 operation before applying it; ordinary installation and setup bootstrap never
@@ -48,12 +47,11 @@ required for this migration. Old and new blocks together, mismatched pairs,
 nested blocks, and malformed markers stop the entire selected-target preflight.
 Repeated installation of a current block creates no backup.
 
-Skills keep their own names and installation directories. To migrate recorded
-sources, explicitly re-add the four skills under the new repository address;
-review installed edits first because add can overwrite them:
+To migrate recorded sources for the two original skills still distributed
+in v4, review installed edits before re-adding them under the new address:
 
 ```bash
-skills add FuqingZh/skills --skill calibration writing-code-docs closeout retrospect -g -a codex pi grok
+skills add FuqingZh/skills --skill calibration writing-code-docs -g -a codex pi grok
 ```
 
 This records the new source through the upstream CLI rather than hand-editing its

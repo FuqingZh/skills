@@ -16,7 +16,8 @@ version and release notes, run the repository gate and current-head review, then
 tag that reviewed commit and publish matching release notes. Do not move tags.
 No tag or release is created by installation or bootstrap.
 
-See [CHANGELOG.md](../CHANGELOG.md) for v3.0.0 upgrade notes (retired
+See [CHANGELOG.md](../CHANGELOG.md) for v4.0.0 upgrade notes (retired
+`dissect` and its reference paths) and v3.0.0 upgrade notes (retired
 `closeout`/`retrospect` skills and consolidated reference paths). The
 [v2 migration guide](migrations/v2.md) covers upgrading from v1.0.0, and the
 frozen v2.0 evidence snapshot remains available at tag `v2.0.0`

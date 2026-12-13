@@ -21,7 +21,6 @@ FIRST_PARTY = (
     "calibration",
     "writing-code-docs",
     "plainspoken",
-    "dissect",
 )
 BEGIN = "<!-- FuqingZh/skills:begin -->"
 END = "<!-- FuqingZh/skills:end -->"
@@ -94,13 +93,15 @@ def test_block_refresh_preserves_personal_text_and_backs_up(
     home = tmp_path / agent
     home.mkdir()
     target = home / "AGENTS.md"
-    original = f"Personal prefix.\n\n{BEGIN}\nold block\n{END}\nPersonal suffix.\n"
+    old_route = "Use `dissect` for tasks requiring in-depth analysis."
+    original = f"Personal prefix.\n\n{BEGIN}\n{old_route}\n{END}\nPersonal suffix.\n"
     target.write_text(original)
     target.chmod(0o640)
     result = install(home, agent, "--force")
     assert result.returncode == 0, result.stderr
-    assert target.read_text().startswith("Personal prefix.\n\n" + BEGIN)
-    assert target.read_text().endswith(END + "\nPersonal suffix.\n")
+    template = (REPOSITORY_ROOT / "templates/AGENTS.md.template").read_text()
+    assert target.read_text() == original.replace(old_route + "\n", template)
+    assert "`dissect`" not in target.read_text()
     assert target.stat().st_mode & 0o777 == 0o640
     assert [p.read_text() for p in home.glob("AGENTS.md.bak.*")] == [original]
 

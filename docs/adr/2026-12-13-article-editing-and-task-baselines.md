@@ -6,7 +6,7 @@ Status: Accepted
 ## Decision
 
 Keep the Writing standard in Memex. Do not publish a general article editing
-skill or add its instructions to `plainspoken` or `dissect`. This decision
+skill or add its instructions to `plainspoken`. This decision
 covers the candidate derived from actual website revisions. The earlier
 [media course decision](2026-12-12-media-course-skills.md) concerned a
 different set of prompts.

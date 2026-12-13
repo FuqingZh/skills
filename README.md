@@ -2,8 +2,8 @@
 
 English | [简体中文](README.zh-CN.md)
 
-Skills for engineering judgment, code documentation, clear expression, and
-in-depth analysis. Install shared agent instructions for Codex, Grok Build, Pi,
+Skills for engineering judgment, code documentation, and clear expression.
+Install shared agent instructions for Codex, Grok Build, Pi,
 and Antigravity CLI.
 
 ## Included skills
@@ -13,7 +13,6 @@ and Antigravity CLI.
 | [calibration](skills/calibration/SKILL.md) | Engineering judgment and reference routing | When relevant |
 | [writing-code-docs](skills/writing-code-docs/SKILL.md) | Public API and maintainer documentation | When relevant |
 | [plainspoken](skills/plainspoken/SKILL.md) | Plain, direct expression with useful detail | Substantive natural-language responses |
-| [dissect](skills/dissect/SKILL.md) | Evidence-led explanations, mechanisms, and forecasts | In-depth analysis |
 
 ## Quick start
 
@@ -27,9 +26,9 @@ example selects Codex, Pi, and Grok Build.
 skills add FuqingZh/skills -g -a codex pi grok -y
 ```
 
-For an existing installation, review the [changelog](CHANGELOG.md) (and the
-[v2 migration guide](docs/migrations/v2.md) if upgrading from v1) and any local
-skill edits before replacing them.
+Review local edits before upgrading. See the [v4 migration notes](CHANGELOG.md)
+for removing an existing `dissect` installation and refreshing global instructions.
+If upgrading from v1, also see the [v2 migration guide](docs/migrations/v2.md).
 
 ### Global instructions
 

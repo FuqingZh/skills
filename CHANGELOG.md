@@ -1,5 +1,31 @@
 # Changelog
 
+## 4.0.0 — 2026-12-14
+
+### Breaking change
+
+Retire `dissect` and remove its shared instruction. Explicit invocation and
+the three reference paths under `skills/dissect/references/` for actor
+interactions, historical change, and research notes are no longer available.
+There is no replacement skill. The other three skills and installer interface
+are unchanged. See the [decision and evidence](docs/adr/2026-12-14-retire-dissect.md).
+
+### Upgrade from v3
+
+1. Check personal and project instructions for `dissect` calls and references.
+   Describe the analysis you need directly. Specify a location if you want
+   research notes saved. Existing notes remain yours.
+2. Review local edits and update the remaining skills. Check `skills list -g`
+   for an old copy of `dissect`. Use `skills remove` to select that copy and
+   the intended installation scope if it remains. Check project-local copies
+   separately. An old copy may still be discovered by a client.
+3. From the v4 checkout, [preview and refresh global instructions](docs/installation.md)
+   for your selected clients. Updating skills alone leaves the old managed
+   block in place. The installer does not remove skills or edit personal rules.
+
+If you depend on the old entrypoint, pin the skills and matching template to
+`v3.0.2` using the [release instructions](docs/releases.md).
+
 ## 3.0.2 — 2026-11-25
 
 Tighten `calibration` routing and ADR-deletion fallback, remove shipped
