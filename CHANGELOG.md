@@ -1,5 +1,14 @@
 # Changelog
 
+## 4.1.0 — 2026-12-14
+
+Add guidance to `calibration` on writing commit messages that explain the
+reason for a change to future maintainers and PR descriptions that help
+reviewers decide whether to accept it.
+
+Skill triggers, global instructions, ADR guidance, and the installer are
+unchanged.
+
 ## 4.0.0 — 2026-12-14
 
 ### Breaking change

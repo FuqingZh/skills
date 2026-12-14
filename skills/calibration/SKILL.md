@@ -31,6 +31,10 @@ durable project docs.
 
 ## Completion
 
+Write commit messages for future maintainers to understand why
+the change was made, and PR descriptions for reviewers to judge
+whether the change should be accepted.
+
 When the task requires implementation or delivery verification, or evidence
 for public or cross-boundary contract claims, use
 `references/discipline/verification.md` to select checks for the affected contract.
