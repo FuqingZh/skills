@@ -24,6 +24,9 @@ Independent sessions reviewed the drafts in both orders. A model reviewer
 scored anonymized recommendations against criteria set before each round.
 Historical edits provided examples of the author's preferences. Alternative
 edits could also be reasonable.
+The [review archive](https://github.com/FuqingZh/skills/blob/367b5ee163826f655e33479bab5f37550576cfe8/evidence/Memex%E7%BC%96%E8%BE%91%E5%88%A4%E6%96%AD%E5%AE%9E%E9%AA%8C/README.md)
+groups all 26 submissions by article and links each recommendation to its
+original submission.
 
 1. **Six reviews with flexible length.** Both candidate runs treated a storage
    workaround as a local case and questioned whether reversing a comparison
