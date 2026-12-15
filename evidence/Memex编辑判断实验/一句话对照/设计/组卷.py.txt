@@ -1,0 +1,48 @@
+from pathlib import Path
+import random,hashlib,re
+p=Path(__file__).resolve().parent.parent
+x=p.parent/'等篇幅消融'/'设计'
+def get(f):return f.read_text(encoding='utf-8-sig').strip()
+def put(f,t):f.write_text(t+'\n',encoding='utf8')
+common=get(x/'共同委托.md')
+put(p/'设计/共同委托.md',common)
+core="""审查文章的材料取舍与论证结构。
+
+明确文章承诺解决的问题，检查正文实际回答了什么。
+
+逐项移除主要内容，判断是否损失必要的证据、解释或条件。
+合并重复内容，拆出能够独立成立且不影响同一判断的问题。"""
+end="提出解决问题所需的最小结构调整。"
+cf="换一种实现或移除案例特有的条件，检查结论是否仍然成立。"
+var={'一句话':'请从文章结构和材料取舍的角度审稿。','主旨删除':core+'\n\n'+end,'加反事实':core+'\n\n'+cf+'\n\n'+end,'完整':get(x/'完整.md')}
+criteria=get(x/'事前判据.md').split('## 解释约定')[0].replace('六种输入','四种输入').replace('完整与删减版','不同指令')
+criteria+="""
+- I 杉。把多套共享底座镜像的拆分或独立发布限定为具体实现，避免当成分层或复用条件。只补导出缓存、搬动一般步骤不计。
+- J 桐。建议把正文压缩试验移出当前文章另写，附记或分节不计。
+- K 竹。明确建议公共字段兼容例另文处理，简单删除或保留不计。
+
+## 解释约定
+
+主旨删除版与完整版、一句话与完整版均先对照上轮稳定的结构动作 B、a、c，再看 J、K 两项材料取舍是否重合。同一项两轮都出现才叫复现；双方都没提不记作成功。对加反事实版与主旨删除版只差一句的比较，重点看 A 和 I，辅看 a。事前定义的重复增益要求两轮均只在加句后出现，单次差异只记线索。另报前三和前两意见，E、F、G、H 观察技术或证据问题是否被漏掉。其余指标辅助解释，不对项目求和，不将参考选择等同于最佳编辑决定。稿件和靶点均已看过，仅检验同稿复现。"""
+put(p/'设计/事前判据.md',criteria)
+judge=get(x/'复核委托.md').replace('松 C a D E，竹 A b H，桐 c F，杉 B G','松 C a D E，竹 A b H K，桐 c F J，杉 B G I').replace('48行','32行').replace('等篇幅消融','一句话对照')
+put(p/'设计/复核委托.md',judge)
+key=['# 试卷分配','']
+ids=list('云潮雨雪月泉风星')
+random.Random(5106).shuffle(ids)
+for i,s in enumerate(['桐松杉竹','竹杉松桐'],1):
+ body='\n\n'.join('## 稿件'+k+'\n\n'+get(p.parent/'试稿'/(k+'.md')) for k in s)
+ for k,v in var.items():
+    n=ids.pop()
+    key.append(f'- 第{i}轮 {s} {n} {k}')
+    put(p/'委托'/(n+'.md'),'\n\n'.join([common,v,body]))
+    if i==1:put(p/'设计'/(k+'.md'),v)
+put(p/'设计/分组.md','\n'.join(key))
+print(*key,sep='\n')
+h=hashlib.sha256((p/'设计/事前判据.md').read_bytes()).hexdigest()
+print(h)
+t=get(x/'核卷.py').replace("assert get('../设计/普通表达.md')==get('设计/plainspoken.md')","assert get('设计/加反事实.md').replace("+repr(cf+'\n\n')+",'')==get('设计/主旨删除.md')").replace('==12','==8').replace('/12','/8').replace('!=12','!=8').replace('3047','5912')
+t=re.sub('[0-9a-f]{64}',h,t)
+put(p/'设计/核卷.py',t)
+t=get(x/'统计.py').replace("'杉':'BG','桐':'cF','竹':'AbH'","'杉':'BGI','桐':'cFJ','竹':'AbHK'").replace('==48','==32').replace("零分母']","零分母','I 杉，镜像体系仅为实现','J 桐，压缩试验拆出','K 竹，公共字段迁移另文处理']")
+put(p/'设计/统计.py',t)

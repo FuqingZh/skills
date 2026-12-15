@@ -1,0 +1,48 @@
+from pathlib import Path
+import re,hashlib,random,statistics,sys
+p=Path(__file__).resolve().parent.parent
+def get(f):return (p/f).read_text(encoding='utf-8-sig').strip()
+def put(f,t):(p/f).write_text(t+'\n',encoding='utf-8')
+assert hashlib.sha256((p/'设计/事前判据.md').read_bytes()).hexdigest()=='8e6acba85c770638bd0e322e8b11284d40558f9f77f0e217b9d146fa7b8c52ed'
+key=re.findall(r'轮 (\S+) (\S+) (\S+)',get('设计/分组.md'))
+assert len(set((s,g) for s,n,g in key))==len(key)==12
+assert get('../设计/候选.md')==get('设计/完整.md')
+assert get('../设计/普通表达.md')==get('设计/plainspoken.md')
+texts={}
+stats=[]
+for s,n,g in key:
+    body='\n\n'.join('## 稿件'+k+'\n\n'+get('../试稿/'+k+'.md') for k in s)
+    assert get('委托/'+n+'.md')=='\n\n'.join(filter(bool,[get('设计/共同委托.md'),get('设计/'+g+'.md') if g!='无附加' else '',body]))
+    f='答卷/'+n+'.md'
+    if not (p/f).exists():continue
+    t=get(f)
+    chunks=re.split(r'(?m)^## 稿件([桐松杉竹])\s*?\n',t)
+    assert not chunks[0] and ''.join(chunks[1::2])==s,(n,chunks[1::2])
+    raw=dict(zip(chunks[1::2],chunks[2::2]))
+    sz=[]
+    for title,v in raw.items():
+        lines=[x.strip() for x in v.splitlines() if x.strip()]
+        assert len(lines)==3,(n,title,lines)
+        for i,x in enumerate(lines,1):
+            assert x.startswith(str(i)+'. '),(n,x)
+            sz.append(len(re.sub(r'\s+','',x[3:])))
+    print(n,min(sz),max(sz),sum(sz))
+    if min(sz)<64 or max(sz)>70:print('超出',n,sz);continue
+    texts[n]=raw
+    stats.append((g,n,min(sz),max(sz),sum(sz)))
+print('合规',len(texts),'/12')
+if len(texts)!=12:sys.exit()
+if '--pack' in sys.argv:
+    r=random.Random(3047)
+    blocks=[]
+    ids=[]
+    for title in '松竹桐杉':
+        vs=list(texts)
+        r.shuffle(vs)
+        for i,n in enumerate(vs,1):
+            token=title+str(i).zfill(2)
+            blocks.append('## '+token+'\n\n'+texts[n][title].strip())
+            ids.append(token+' '+n)
+    put('盲评材料.md','\n\n'.join(blocks))
+    put('设计/复核对应.txt','\n'.join(ids))
+    put('设计/篇幅.md','| 组 | 卷 | 最短 | 最长 | 12 条合计 |\n| --- | --- | --- | --- | --- |\n'+'\n'.join('| '+' | '.join(map(str,v))+' |' for v in stats))

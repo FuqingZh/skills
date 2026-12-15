@@ -1,0 +1,33 @@
+from pathlib import Path
+import re,statistics
+p=Path(__file__).resolve().parent.parent
+def get(f):return (p/f).read_text(encoding='utf-8-sig').strip()
+key=re.findall(r'轮 (\S+) (\S+) (\S+)',get('设计/分组.md'))
+groups={}
+for order,n,g in key:groups.setdefault(g,[]).append(n)
+for g,names in groups.items():print(g,'提示字符数',len(re.sub(r'\s+','',get('设计/'+g+'.md'))))
+if not (p/'盲评材料.md').exists():quit()
+lookup=dict(line.split() for line in get('设计/复核对应.txt').splitlines())
+parts=re.split('(?m)^## ([松竹桐杉][0-9]+)\n',get('盲评材料.md'))
+blind=dict(zip(parts[1::2],parts[2::2]))
+assert len(blind)==len(lookup)==32
+for id,n in lookup.items():
+    chunks=re.split(r'(?m)^## 稿件([桐松杉竹])\s*?\n',get('答卷/'+n+'.md'))
+    assert blind[id].strip()==dict(zip(chunks[1::2],chunks[2::2]))[id[0]].strip()
+print('已核对 32 篇次')
+for g,names in groups.items():
+    sz=[len(re.sub(r'\s+','',x[3:])) for n in names for x in get('答卷/'+n+'.md').splitlines() if re.match(r'^\d\. ',x)]
+    assert len(sz)==24 and min(sz)>=64 and max(sz)<=70
+    print(g,'实际平均每篇',sum(sz)/8)
+if not (p/'盲评.txt').exists():quit()
+host={}
+for l in get('设计/主持初读.md').splitlines():
+ cells=[v.strip() for v in l.split('|')[1:-1]]
+ if len(cells)==5 and cells[1].isdigit():
+    for t,x in zip('松竹桐杉',cells[1:]): host[t,cells[0]]=x
+assert len(host)==32
+for l in get('盲评.txt').splitlines():
+    if not l.strip():continue
+    i,ranks,reason=l.split(maxsplit=2)
+    n=lookup[i]
+    if ranks!=host[i[0],n]:print(i,n,host[i[0],n],ranks,reason)
