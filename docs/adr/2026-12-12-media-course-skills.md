@@ -20,6 +20,10 @@ that justified adding instructions to routine work.
 
 ## Evidence
 
+The [experiment archive](https://github.com/FuqingZh/skills/blob/367b5ee163826f655e33479bab5f37550576cfe8/evidence/media.md)
+links each prompt to the complete pitch sheets, source indexes and blind
+reviews. It also covers the editing and structural review trials.
+
 ### Finding and rejecting stories
 
 - **Combining sources.** In an initial batch of 80 Hong Kong government

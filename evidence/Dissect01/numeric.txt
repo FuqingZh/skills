@@ -1,7 +1,0 @@
-[1198, 1493, 557, 1278] 0.4451876625789669 0.30354223433242505
-weight 0 rates 0 0.4451876625789669
-weight 0 rates 2 0.5161568383371393
-weight 2 rates 0 0.30245444427919627
-weight 2 rates 2 0.30354223433242505
-PureWindowsPath False '\\' '' C:\tmp\file.md [PureWindowsPath('docs/nested/page.md'), PureWindowsPath('README.md'), PureWindowsPath('README.zh-CN.md')]
-PurePosixPath True '/' '' /tmp/file.md [PurePosixPath('README.md'), PurePosixPath('README.zh-CN.md'), PurePosixPath('docs/nested/page.md')]
