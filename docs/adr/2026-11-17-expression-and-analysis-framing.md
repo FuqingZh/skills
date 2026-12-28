@@ -64,6 +64,10 @@ Two model reviewers per answer saw shuffled, anonymous responses in opposite
 orders. Counts require agreement
 that the unwanted behavior recurred. The second review mixed the original
 6.3 answers with fresh 6.2 answers.
+The [replay archive](https://github.com/FuqingZh/skills/blob/367b5ee163826f655e33479bab5f37550576cfe8/evidence/Regression08/README.md)
+includes all 240 answers and both rounds of scoring. It summarizes the
+private reading prompts for G, H and I, so those inputs cannot be replayed
+verbatim.
 
 | Condition | 6.3 first review | 6.2 mixed review | 6.3 mixed review |
 | --- | ---: | ---: | ---: |

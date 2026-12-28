@@ -38,6 +38,9 @@ We loaded the template as a project `AGENTS.md` in isolated directories,
 leaving the installed skills discoverable. The questions named no skills.
 We checked file contents returned by tools and had two model reviewers per
 answer independently score shuffled final answers in opposite orders.
+The [experiment archive](https://github.com/FuqingZh/skills/blob/367b5ee163826f655e33479bab5f37550576cfe8/evidence/Routing09/README.md)
+pairs all 40 answers with observed file reads and both reviews. It also
+includes the six earlier analysis trials.
 
 | Instruction file | Full dissect reads | Partial reads | Actor page reads | Full plainspoken reads |
 | --- | ---: | ---: | ---: | ---: |
